@@ -1,0 +1,396 @@
+{
+  "transactions": [
+    {
+      "id": "tx_1",
+      "type": "income",
+      "amount": 16760000.0,
+      "category": "salary",
+      "note": "Lương Rita",
+      "date": "2026-02-01T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146573"
+    },
+    {
+      "id": "tx_2",
+      "type": "expense",
+      "amount": 5000000.0,
+      "category": "other",
+      "note": "Góp quỹ chung",
+      "date": "2026-02-01T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146577"
+    },
+    {
+      "id": "tx_3",
+      "type": "income",
+      "amount": 13655000.0,
+      "category": "salary",
+      "note": "Lương Rita",
+      "date": "2026-03-01T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146585"
+    },
+    {
+      "id": "tx_4",
+      "type": "expense",
+      "amount": 5000000.0,
+      "category": "other",
+      "note": "Góp quỹ chung",
+      "date": "2026-03-01T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146588"
+    },
+    {
+      "id": "tx_5",
+      "type": "income",
+      "amount": 16500000.0,
+      "category": "salary",
+      "note": "Lương Rita",
+      "date": "2026-04-01T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146595"
+    },
+    {
+      "id": "tx_6",
+      "type": "expense",
+      "amount": 3600000.0,
+      "category": "other",
+      "note": "Góp quỹ chung",
+      "date": "2026-04-01T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146598"
+    },
+    {
+      "id": "tx_7",
+      "type": "income",
+      "amount": 16157000.0,
+      "category": "salary",
+      "note": "Lương Rita",
+      "date": "2026-05-01T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146605"
+    },
+    {
+      "id": "tx_8",
+      "type": "expense",
+      "amount": 5000000.0,
+      "category": "other",
+      "note": "Góp quỹ chung",
+      "date": "2026-05-01T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146608"
+    }
+  ],
+  "debts": [
+    {
+      "id": "debt_1",
+      "name": "Bảo",
+      "totalAmount": 15000000.0,
+      "paidAmount": 15000000.0,
+      "payments": [],
+      "createdAt": "2026-06-20T02:48:27.146098"
+    },
+    {
+      "id": "debt_2",
+      "name": "Fe",
+      "totalAmount": 15000000.0,
+      "paidAmount": 15000000.0,
+      "payments": [],
+      "createdAt": "2026-06-20T02:48:27.146130"
+    },
+    {
+      "id": "debt_3",
+      "name": "FE TD",
+      "totalAmount": 20000000.0,
+      "paidAmount": 20000000.0,
+      "payments": [],
+      "createdAt": "2026-06-20T02:48:27.146148"
+    },
+    {
+      "id": "debt_4",
+      "name": "Mira",
+      "totalAmount": 23000000.0,
+      "paidAmount": 23000000.0,
+      "payments": [],
+      "createdAt": "2026-06-20T02:48:27.146188"
+    },
+    {
+      "id": "debt_5",
+      "name": "MB",
+      "totalAmount": 30000000.0,
+      "paidAmount": 30000000.0,
+      "payments": [],
+      "createdAt": "2026-06-20T02:48:27.146207"
+    },
+    {
+      "id": "debt_6",
+      "name": "Ngà",
+      "totalAmount": 5500000.0,
+      "paidAmount": 5000000.0,
+      "payments": [],
+      "createdAt": "2026-06-20T02:48:27.146222"
+    },
+    {
+      "id": "debt_7",
+      "name": "Phương",
+      "totalAmount": 5000000.0,
+      "paidAmount": 5000000.0,
+      "payments": [],
+      "createdAt": "2026-06-20T02:48:27.146237"
+    },
+    {
+      "id": "debt_8",
+      "name": "Khải",
+      "totalAmount": 22000000.0,
+      "paidAmount": 22000000.0,
+      "payments": [],
+      "createdAt": "2026-06-20T02:48:27.146253"
+    },
+    {
+      "id": "debt_9",
+      "name": "Tính",
+      "totalAmount": 15000000.0,
+      "paidAmount": 15000000.0,
+      "payments": [],
+      "createdAt": "2026-06-20T02:48:27.146268"
+    },
+    {
+      "id": "debt_10",
+      "name": "Ngân",
+      "totalAmount": 3000000.0,
+      "paidAmount": 3000000.0,
+      "payments": [],
+      "createdAt": "2026-06-20T02:48:27.146279"
+    },
+    {
+      "id": "debt_11",
+      "name": "Vi",
+      "totalAmount": 20000000.0,
+      "paidAmount": 20000000.0,
+      "payments": [],
+      "createdAt": "2026-06-20T02:48:27.146291"
+    },
+    {
+      "id": "debt_12",
+      "name": "Anh Duy",
+      "totalAmount": 11500000.0,
+      "paidAmount": 11500000.0,
+      "payments": [],
+      "createdAt": "2026-06-20T02:48:27.146307"
+    }
+  ],
+  "freelance": [
+    {
+      "id": "freelance_1",
+      "type": "income",
+      "project": "Logo Chiêu Home",
+      "amount": 750000.0,
+      "note": "cọc logo",
+      "date": "2025-10-01T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146329"
+    },
+    {
+      "id": "freelance_2",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 31580.0,
+      "note": "",
+      "date": "2025-10-16T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146340"
+    },
+    {
+      "id": "freelance_3",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 500000.0,
+      "note": "",
+      "date": "2025-10-11T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146346"
+    },
+    {
+      "id": "freelance_4",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 300000.0,
+      "note": "",
+      "date": "2025-10-10T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146351"
+    },
+    {
+      "id": "freelance_5",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 300000.0,
+      "note": "",
+      "date": "2025-10-26T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146357"
+    },
+    {
+      "id": "freelance_6",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 70000.0,
+      "note": "",
+      "date": "2025-10-25T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146364"
+    },
+    {
+      "id": "freelance_7",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 400000.0,
+      "note": "",
+      "date": "2025-10-22T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146369"
+    },
+    {
+      "id": "freelance_8",
+      "type": "expense",
+      "project": "trả bạn Giang",
+      "amount": 200000.0,
+      "note": "trả bạn Giang",
+      "date": "2025-10-10T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146374"
+    },
+    {
+      "id": "freelance_9",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 600000.0,
+      "note": "",
+      "date": "2025-10-19T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146379"
+    },
+    {
+      "id": "freelance_10",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 300000.0,
+      "note": "",
+      "date": "2025-10-31T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146384"
+    },
+    {
+      "id": "freelance_11",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 700000.0,
+      "note": "",
+      "date": "2025-10-29T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146387"
+    },
+    {
+      "id": "freelance_12",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 29000.0,
+      "note": "",
+      "date": "2025-10-29T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146391"
+    },
+    {
+      "id": "freelance_13",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 129000.0,
+      "note": "",
+      "date": "2025-11-02T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146403"
+    },
+    {
+      "id": "freelance_14",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 1000000.0,
+      "note": "",
+      "date": "2025-11-03T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146406"
+    },
+    {
+      "id": "freelance_15",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 105000.0,
+      "note": "",
+      "date": "2025-11-05T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146412"
+    },
+    {
+      "id": "freelance_16",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 1290000.0,
+      "note": "",
+      "date": "2025-11-20T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146418"
+    },
+    {
+      "id": "freelance_17",
+      "type": "expense",
+      "project": "Xe điện 300k + xe đẩy 1Tr",
+      "amount": 1300000.0,
+      "note": "Xe điện 300k + xe đẩy 1Tr",
+      "date": "2025-12-05T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146459"
+    },
+    {
+      "id": "freelance_18",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 1000000.0,
+      "note": "",
+      "date": "2025-12-06T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146467"
+    },
+    {
+      "id": "freelance_19",
+      "type": "expense",
+      "project": "Trừ lại quỹ chung",
+      "amount": 210000.0,
+      "note": "Trừ lại quỹ chung",
+      "date": "2025-12-07T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146470"
+    },
+    {
+      "id": "freelance_20",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 600000.0,
+      "note": "",
+      "date": "2024-12-08T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146482"
+    },
+    {
+      "id": "freelance_21",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 262000.0,
+      "note": "",
+      "date": "2025-12-11T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146486"
+    },
+    {
+      "id": "freelance_22",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 100000.0,
+      "note": "",
+      "date": "2025-12-11T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146491"
+    },
+    {
+      "id": "freelance_23",
+      "type": "expense",
+      "project": "Expense",
+      "amount": 518000.0,
+      "note": "",
+      "date": "2025-12-17T00:00:00",
+      "createdAt": "2026-06-20T02:48:27.146495"
+    }
+  ],
+  "savings": [
+    {
+      "id": "saving_1",
+      "name": "Dự phòng",
+      "target": 60000000,
+      "current": 3700000,
+      "createdAt": "2026-06-20T02:48:27.146066"
+    }
+  ],
+  "settings": {
+    "currency": "VND",
+    "dateFormat": "dd/mm/yyyy"
+  }
+}

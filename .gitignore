@@ -1,0 +1,24 @@
+# Secrets - KHÔNG push lên GitHub
+client_secret_*.json
+*.json.backup
+
+# Mac
+.DS_Store
+
+# Backup files
+*.backup
+*.bak
+*.html.backup
+
+# Logs
+*.log
+
+# Environment
+.env
+
+# Node modules (nếu có)
+node_modules/
+
+# Build output (nếu có)
+dist/
+build/

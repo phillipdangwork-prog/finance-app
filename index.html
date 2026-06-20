@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Tài chính Cá nhân</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="12" stroke="#c6ef4e" stroke-width="2.5"/>
+                    <circle cx="16" cy="16" r="6" fill="#c6ef4e"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="nav-items">
+            <button class="nav-item active" data-page="dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                </svg>
+            </button>
+
+            <button class="nav-item" data-page="transactions">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <polyline points="17 5 12 1 7 5"/>
+                    <polyline points="7 19 12 23 17 19"/>
+                </svg>
+            </button>
+
+            <button class="nav-item" data-page="debts">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="4" width="22" height="16" rx="2"/>
+                    <line x1="1" y1="10" x2="23" y2="10"/>
+                </svg>
+            </button>
+
+            <button class="nav-item" data-page="freelance">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                </svg>
+            </button>
+
+            <button class="nav-item" data-page="savings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="2" x2="12" y2="22"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="nav-bottom">
+            <button class="nav-item" data-page="settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 1v6m0 6v6m8.66-15.66l-4.24 4.24m-4.24 4.24l-4.24 4.24M23 12h-6m-6 0H1m20.66 8.66l-4.24-4.24m-4.24-4.24l-4.24-4.24"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="header">
+            <h1 class="page-title">Dashboard</h1>
+            <div class="header-actions">
+                <select class="dropdown" id="timeFilter">
+                    <option value="month">Tháng này</option>
+                    <option value="quarter">Quý này</option>
+                    <option value="year">Năm 2026</option>
+                </select>
+                <button class="icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                </button>
+                <button class="icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Page -->
+        <div class="page active" id="dashboard-page">
+            <div class="grid">
+                <!-- Recent Transactions -->
+                <div class="card transactions-card">
+                    <div class="card-header">
+                        <h3>Thu chi gần đây</h3>
+                        <button class="btn-link" id="viewAllTransactions">Xem tất cả →</button>
+                    </div>
+                    <div class="transaction-list" id="recentTransactions">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Spending Chart -->
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h3>Chi tiêu</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="dot dot-week"></span>Tuần này</span>
+                            <span class="legend-item"><span class="dot dot-avg"></span>Trung bình</span>
+                        </div>
+                    </div>
+                    <canvas id="spendingChart"></canvas>
+                </div>
+
+                <!-- Quick Transfer -->
+                <div class="card transfer-card">
+                    <h3>Thêm giao dịch nhanh</h3>
+                    <div class="quick-form">
+                        <select id="quickType" class="form-input">
+                            <option value="expense">Chi tiêu</option>
+                            <option value="income">Thu nhập</option>
+                        </select>
+                        <input type="number" id="quickAmount" class="form-input" placeholder="Số tiền">
+                        <input type="text" id="quickNote" class="form-input" placeholder="Ghi chú">
+                        <button class="btn-primary" id="quickAddBtn">Thêm</button>
+                    </div>
+                </div>
+
+                <!-- Budget Card -->
+                <div class="card budget-card">
+                    <div class="card-header">
+                        <h3>Ngân sách tháng này</h3>
+                        <select class="dropdown-small">
+                            <option>Tháng 6</option>
+                        </select>
+                    </div>
+                    <canvas id="budgetChart"></canvas>
+                </div>
+
+                <!-- Balance Card -->
+                <div class="card balance-card neon">
+                    <div class="card-label">Số dư hiện tại</div>
+                    <div class="balance-amount" id="currentBalance">
+                        <span class="currency">₫</span>
+                        <span class="amount">0</span>
+                    </div>
+                    <div class="card-details">
+                        <div class="detail-row">
+                            <span>Thu nhập tháng này</span>
+                            <span id="monthIncome">₫0</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Chi tiêu tháng này</span>
+                            <span id="monthExpense">₫0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips Card -->
+                <div class="card tips-card neon">
+                    <h2>Mẹo tiết kiệm</h2>
+                    <p>Theo dõi chi tiêu hàng ngày để kiểm soát ngân sách tốt hơn</p>
+                    <button class="btn-outline">Tìm hiểu thêm</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions Page -->
+        <div class="page" id="transactions-page">
+            <div class="page-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Quản lý Thu Chi</h3>
+                        <button class="btn-primary" id="addTransactionBtn">+ Thêm giao dịch</button>
+                    </div>
+
+                    <div class="filters">
+                        <input type="month" id="transactionMonth" class="form-input">
+                        <select id="transactionType" class="form-input">
+                            <option value="all">Tất cả</option>
+                            <option value="income">Thu nhập</option>
+                            <option value="expense">Chi tiêu</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table" id="transactionsTable">
+                            <thead>
+                                <tr>
+                                    <th>Ngày</th>
+                                    <th>Loại</th>
+                                    <th>Mục đích</th>
+                                    <th>Số tiền</th>
+                                    <th>Ghi chú</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsTableBody">
+                                <!-- Will be populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Debts Page -->
+        <div class="page" id="debts-page">
+            <div class="page-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Theo dõi Khoản Nợ</h3>
+                        <button class="btn-primary" id="addDebtBtn">+ Thêm khoản nợ</button>
+                    </div>
+
+                    <div class="debts-summary">
+                        <div class="summary-item">
+                            <div class="summary-label">Tổng nợ ban đầu</div>
+                            <div class="summary-value" id="totalDebt">₫0</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Đã trả</div>
+                            <div class="summary-value success" id="totalPaid">₫0</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Còn lại</div>
+                            <div class="summary-value danger" id="totalRemaining">₫0</div>
+                        </div>
+                    </div>
+
+                    <div class="debts-list" id="debtsList">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Freelance Page -->
+        <div class="page" id="freelance-page">
+            <div class="page-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Thu nhập Freelance</h3>
+                        <button class="btn-primary" id="addFreelanceBtn">+ Thêm dự án</button>
+                    </div>
+
+                    <div class="freelance-summary">
+                        <div class="summary-card">
+                            <div class="summary-label">Tổng thu</div>
+                            <div class="summary-value success" id="freelanceIncome">₫0</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-label">Tổng chi</div>
+                            <div class="summary-value danger" id="freelanceExpense">₫0</div>
+                        </div>
+                        <div class="summary-card neon">
+                            <div class="summary-label">Còn lại</div>
+                            <div class="summary-value" id="freelanceRemaining">₫0</div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table" id="freelanceTable">
+                            <thead>
+                                <tr>
+                                    <th>Ngày</th>
+                                    <th>Dự án</th>
+                                    <th>Loại</th>
+                                    <th>Số tiền</th>
+                                    <th>Ghi chú</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="freelanceTableBody">
+                                <!-- Will be populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Savings Page -->
+        <div class="page" id="savings-page">
+            <div class="page-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Mục tiêu Tiết kiệm</h3>
+                        <button class="btn-primary" id="addSavingBtn">+ Thêm mục tiêu</button>
+                    </div>
+
+                    <div class="savings-list" id="savingsList">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div class="page" id="settings-page">
+            <div class="page-content">
+                <div class="card">
+                    <h3>Cài đặt & Sao lưu</h3>
+
+                    <div class="settings-section">
+                        <h4>☁️ Supabase Realtime Sync</h4>
+                        <p style="color: var(--color-gray); font-size: 0.875rem; margin-bottom: 1rem;">
+                            Đồng bộ realtime giữa các thiết bị - Đơn giản và mạnh mẽ
+                        </p>
+
+                        <!-- Login Section -->
+                        <div id="supabaseLoginSection" style="display: block;">
+                            <div style="display: flex; flex-direction: column; gap: 0.75rem; max-width: 400px;">
+                                <input type="email" id="supabaseEmail" class="form-input" placeholder="Email">
+                                <input type="password" id="supabasePassword" class="form-input" placeholder="Password">
+                                
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <button class="btn-primary" id="supabaseSignInBtn" style="flex: 1;">
+                                        🔑 Đăng nhập
+                                    </button>
+                                    <button class="btn-outline" id="supabaseSignUpBtn" style="flex: 1;">
+                                        📝 Đăng ký
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Logged In Section -->
+                        <div id="supabaseLoggedInSection" style="display: none;">
+                            <div style="background: var(--color-neon); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                                <div style="display: flex; align-items: center; justify-content: space-between;">
+                                    <div>
+                                        <div style="font-weight: 600;">✅ Đã đăng nhập</div>
+                                        <div style="font-size: 0.875rem; margin-top: 0.25rem;" id="supabaseUserEmail">user@example.com</div>
+                                    </div>
+                                    <button class="btn-outline" id="supabaseSignOutBtn">
+                                        🚪 Đăng xuất
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button class="btn-primary" id="supabaseSyncNowBtn">
+                                🔄 Đồng bộ ngay
+                            </button>
+
+                            <div id="supabaseSyncStatus" style="margin-top: 0.75rem; font-size: 0.875rem; color: var(--color-gray);"></div>
+                        </div>
+
+                        <div style="background: var(--color-beige-light); padding: 1rem; border-radius: 8px; margin-top: 1rem; font-size: 0.875rem;">
+                            <strong>💡 Tính năng:</strong>
+                            <ul style="margin-top: 0.5rem; padding-left: 1.5rem; line-height: 1.6;">
+                                <li>✅ Realtime sync tự động</li>
+                                <li>✅ Mở 2 tab → thay đổi hiện ngay lập tức</li>
+                                <li>✅ Email/Password đơn giản</li>
+                                <li>✅ Free 500MB database</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h4>💾 Dữ liệu</h4>
+                        <button class="btn-outline" id="exportDataBtn">📤 Xuất dữ liệu (JSON)</button>
+                        <button class="btn-outline" id="importDataBtn">📥 Nhập dữ liệu (JSON)</button>
+                        <button class="btn-outline" id="importExcelBtn">📊 Import từ Excel</button>
+                        <input type="file" id="importDataInput" accept=".json" style="display: none;">
+                        <input type="file" id="importExcelInput" accept=".xlsx,.xls" style="display: none;">
+                    </div>
+
+                    <div class="settings-section">
+                        <h4>⚠️ Nguy hiểm</h4>
+                        <button class="btn-danger" id="clearDataBtn">🗑️ Xóa toàn bộ dữ liệu</button>
+                    </div>
+
+                    <div class="settings-section">
+                        <h4>ℹ️ Thông tin</h4>
+                        <p>Version: 1.2.0 (Supabase Realtime Sync)</p>
+                        <p>Dữ liệu lưu trữ: LocalStorage + Supabase</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals will be added by JavaScript -->
+    <div id="modalContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/transactions.js"></script>
+    <script src="js/debts.js"></script>
+    <script src="js/freelance.js"></script>
+    <script src="js/savings.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
